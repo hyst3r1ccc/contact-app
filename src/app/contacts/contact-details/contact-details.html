@@ -1,0 +1,27 @@
+<div *ngIf="contact">
+  <h3 *ngIf="contact._id">Детали контакта</h3>
+  <h2 *ngIf="!contact._id">Новый контакт</h2>
+
+  <form>
+    <div class="form-group mb-2">
+      <label>Имя</label>
+      <input class="form-control" name="username" [(ngModel)]="contact.username" placeholder="Name"/>
+    </div>
+    <div class="form-group mb-2">
+      <label>Электронная почта</label>
+      <input class="form-control" name="useremail" [(ngModel)]="contact.email" placeholder="email@example.com"/>
+    </div>
+    <div class="form-group mb-2">
+      <label>Мобильный телефон</label>
+      <input class="form-control" name="userphonemobile" [(ngModel)]="contact.telephone.mobile" placeholder="+7..."/>
+    </div>
+    <div class="form-group mb-3">
+      <label>Рабочий телефон</label>
+      <input class="form-control" name="userphonework" [(ngModel)]="contact.telephone.home" placeholder="+7..."/>
+    </div>
+
+    <button type="button" class="btn btn-primary" *ngIf="!contact._id" (click)="createContact()">Создать</button>
+    <button type="button" class="btn btn-info" *ngIf="contact._id" (click)="updateContact()">Обновить</button>
+    <button type="button" class="btn btn-danger" *ngIf="contact._id" (click)="deleteContact()">Удалить</button>
+  </form>
+</div>
